@@ -15,12 +15,12 @@ SOFIA is built bottom-up like a real embedded system: **security and hardware te
 
 ## Stage 1 — Foundation: `sofia-core` + Vault + Minimal App Shell (v0.1 APK)
 *Goal: Installable Z Flip 7 APK with real hardware-encrypted storage, clean 3-view UI, and live self-awareness telemetry.*
-- [ ] Scaffold CMake C++20 `sofia-core` + Android NDK JNI bridge + thin Kotlin/Compose shell.
-- [ ] Implement **StrongBox / Android Keystore + Biometric unlock** handing DEK into `sofia-core` (with RAM zeroing on lock + `FLAG_SECURE` + auto-lock timer).
-- [ ] Implement **Encrypted Vault** (SQLCipher / AES-256-GCM notes, logs, settings).
-- [ ] Build **Live `DeviceState` HAL** (Z Flip 7 hinge/fold posture, Bluetooth audio status, IMU vibration stream, GPS motion state, battery).
-- [ ] Build sleek, minimal OLED app shell with 3 focused views: **Chat** (clean conversation), **Vault** (inspect/manage encrypted DB), and **Settings** (security, firewall policy, live hardware telemetry) + Quick Settings tile / ambient entry point.
-- [ ] Implement **Tier-0 Instant Router** in C++ (<20ms local commands: vault notes, status, disarm, timers, quick math).
+- [x] Scaffold CMake C++20 `sofia-core` + Android NDK JNI bridge + thin Kotlin/Compose shell.
+- [x] Implement **StrongBox / Android Keystore + Biometric unlock** handing DEK into `sofia-core` (with RAM zeroing on lock + `FLAG_SECURE` + auto-lock timer).
+- [x] Implement **Encrypted Vault** (RFC 8439 ChaCha20-Poly1305 + HKDF-SHA256 notes, memories, VIP rules, audit logs).
+- [x] Build **Live `DeviceState` HAL** (Z Flip 7 hinge/fold posture, Bluetooth audio status, IMU vibration stream, GPS motion state, battery).
+- [x] Build sleek, minimal OLED app shell with 3 focused views: **Chat** (clean conversation), **Vault** (inspect/manage encrypted DB), and **Settings** (security, firewall policy, live hardware telemetry) + Quick Settings tile / ambient entry point.
+- [x] Implement **Tier-0 Instant Router** in C++ (<20ms local commands: vault notes, VIP rules, status, lock, engineering SI math & RC filter calc).
 
 ---
 

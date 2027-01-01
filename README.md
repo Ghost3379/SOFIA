@@ -94,8 +94,21 @@ AI is math, not sci-fi movie clutter. You shouldn't have to open an app just to 
 ---
 
 ## Status
-**Stage 0 — Concept & Architecture Specification.**
-SOFIA is a long-term engineering project that will be iteratively built, benchmarked, trained, and refined.
+**Stage 1 Complete (`V0p1b1`)** — Portable C++20 `sofia-core` (RFC 8439 ChaCha20-Poly1305 encrypted Vault + Tier-0 router), JNI bridge, StrongBox/Keystore biometric unlock, live Body HAL, Quick Settings Tile, and sleek 3-view Android APK all compiling and tested.
+
+### Build & Test
+```bash
+# Run C++20 sofia-core unit tests (NIST SHA-256, RFC 5869 HKDF, RFC 8439 AEAD, Vault & Router)
+g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -O2 \
+  -Isofia-core/include sofia-core/src/*.cpp sofia-core/tests/test_sofia_core.cpp \
+  -o /tmp/test_sofia_core && /tmp/test_sofia_core
+
+# Build Android Debug APK (ARM64 + x86_64)
+cd android-app && ./gradlew assembleDebug
+
+# Install to Galaxy Z Flip 7 over ADB
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
 
 ---
 
