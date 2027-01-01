@@ -1,0 +1,53 @@
+# Build artifacts (C++ / CMake)
+build/
+cmake-build-*/
+*.o
+*.so
+*.a
+*.dylib
+*.dll
+
+# Android / Gradle
+.gradle/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+.cxx/
+app/build/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local AI Models & Weights (never commit multi-GB weights)
+models/
+*.gguf
+*.bin
+*.onnx
+*.tflite
+*.safetensors
+*.pt
+*.pth
+
+# Encrypted Vaults, Keys & Local Runtime Data (never commit personal data)
+*.vault
+*.key
+*.pem
+*.db
+*.db-wal
+*.db-shm
+vault_data/
+logs/
+
+# Python (eval / dataset / training scripts)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
